@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using RiverBooks.OrderProcessing.Domain;
+﻿using RiverBooks.OrderProcessing.Domain;
+using RiverBooks.OrderProcessing.Infrastructure.Data;
 using Shouldly;
 using Xunit;
 
@@ -24,11 +24,13 @@ public class OrderPersistence(OrderProcessingDatabase database) : IClassFixture<
       await saveContext.SaveChangesAsync(TestContext.Current.CancellationToken);
     }
 
+    // Load through the same repository and specification the app's order details query uses.
     await using var dbContext = database.CreateDbContext();
-    var loaded = await dbContext.Orders
-      .Include(o => o.OrderItems)
-      .SingleAsync(o => o.Id == order.Id, TestContext.Current.CancellationToken);
+    var repository = new EfOrderRepository(dbContext);
+    var loaded = await repository.FirstOrDefaultAsync(new OrderByIdForUserSpec(order.Id, order.UserId));
 
+    loaded.ShouldNotBeNull();
+    loaded.DateCreated.ShouldBe(order.DateCreated);
     loaded.UserId.ShouldBe(order.UserId);
     loaded.ShippingAddress.ShouldBe(shipping);
     loaded.BillingAddress.ShouldBe(billing);

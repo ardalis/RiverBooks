@@ -48,6 +48,31 @@ public class ApplicationUserPersistence(UsersDatabase database) : IClassFixture<
     loadedAddress.StreetAddress.ShouldBe(address);
   }
 
+  // Accepted behavior change from #48: because EF Core now builds CartItem through its public
+  // constructor, the guard clauses run on load and the domain model refuses invalid stored state.
+  // Rows created before the CartItemDescription migration defaulted Description to "".
+  [Fact]
+  public async Task RefusesToLoadCartItemWithEmptyDescriptionAsync()
+  {
+    var user = NewUser();
+    await SaveAsync(user);
+
+    await using (var insertContext = database.CreateDbContext())
+    {
+      await insertContext.Database.ExecuteSqlAsync(
+        $"""
+        INSERT INTO [Users].[CartItem] ([Id], [ApplicationUserId], [BookId], [Quantity], [UnitPrice], [Description])
+        VALUES ({Guid.NewGuid()}, {user.Id}, {Guid.NewGuid()}, 1, 10.00, '')
+        """,
+        TestContext.Current.CancellationToken);
+    }
+
+    await using var dbContext = database.CreateDbContext();
+    await Should.ThrowAsync<ArgumentException>(() => dbContext.ApplicationUsers
+      .Include(u => u.CartItems)
+      .SingleAsync(u => u.Id == user.Id, TestContext.Current.CancellationToken));
+  }
+
   private static ApplicationUser NewUser()
   {
     var email = $"reader-{Guid.NewGuid():N}@example.com";

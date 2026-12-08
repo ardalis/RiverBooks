@@ -23,6 +23,7 @@ public class UsersDatabase : IAsyncLifetime
   public async ValueTask InitializeAsync()
   {
     await _dbContainer.StartAsync();
+    await WaitForSqlServerAsync(_dbContainer.GetConnectionString());
 
     _connectionString = new SqlConnectionStringBuilder(_dbContainer.GetConnectionString())
     {
@@ -45,6 +46,23 @@ public class UsersDatabase : IAsyncLifetime
       .UseSqlServer(_connectionString)
       .Options, dispatcher: null);
 
+  private static async Task WaitForSqlServerAsync(string connectionString)
+  {
+    for (var attempt = 1; ; attempt++)
+    {
+      try
+      {
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync();
+        return;
+      }
+      catch (SqlException) when (attempt < MaxAttempts)
+      {
+        await Task.Delay(TimeSpan.FromSeconds(attempt));
+      }
+    }
+  }
+
   private static async Task MigrateWithRetryAsync(DbContext dbContext)
   {
     for (var attempt = 1; ; attempt++)
@@ -54,10 +72,17 @@ public class UsersDatabase : IAsyncLifetime
         await dbContext.Database.MigrateAsync();
         return;
       }
-      catch (SqlException) when (attempt < MaxAttempts)
+      catch (SqlException ex) when (attempt < MaxAttempts && IsRetriable(ex))
       {
         await Task.Delay(TimeSpan.FromSeconds(attempt));
       }
     }
+  }
+
+  private static bool IsRetriable(SqlException ex)
+  {
+    return ex.Number is 1801 or 53 or 64 or 233 or 4060
+      || ex.Message.Contains("transport-level error", StringComparison.OrdinalIgnoreCase)
+      || ex.Message.Contains("network-related", StringComparison.OrdinalIgnoreCase);
   }
 }

@@ -28,33 +28,39 @@ internal class BookService : IBookService
     }
   }
 
-  public async Task UpdateBookPriceAsync(Guid bookId, decimal newPrice)
+  public async Task<BookDto?> UpdateBookPriceAsync(Guid bookId, decimal newPrice)
   {
     // validate the newPrice
 
     var book = await _bookRepository.GetByIdAsync(bookId);
 
-    // handle not found case
+    if (book is null)
+    {
+      return null;
+    }
 
-    book!.UpdatePrice(newPrice);
+    book.UpdatePrice(newPrice);
     await _bookRepository.SaveChangesAsync();
+
+    return ToDto(book);
   }
 
-  public async Task<BookDto> GetBookByIdAsync(Guid id)
+  public async Task<BookDto?> GetBookByIdAsync(Guid id)
   {
     var book = await _bookRepository.GetByIdAsync(id);
 
-    // handle not found case
-
-    return new BookDto(book!.Id, book.Title, book.Author, book.Price);
+    return book is null ? null : ToDto(book);
   }
 
   public async Task<List<BookDto>> ListBooksAsync()
   {
     List<BookDto> books = (await _bookRepository.ListAsync())
-      .Select(book => new BookDto(book.Id, book.Title, book.Author, book.Price))
+      .Select(ToDto)
       .ToList();
 
     return books;
   }
+
+  private static BookDto ToDto(Book book) =>
+    new(book.Id, book.Title, book.Author, book.Price);
 }

@@ -18,6 +18,7 @@
   </Folder>
   <Folder Name="/Users Module/">
     <Project Path="RiverBooks.Users.Contracts/RiverBooks.Users.Contracts.csproj" />
+    <Project Path="RiverBooks.Users.Tests/RiverBooks.Users.Tests.csproj" />
     <Project Path="RiverBooks.Users/RiverBooks.Users.csproj" />
   </Folder>
   <Folder Name="/_Solution Items/">

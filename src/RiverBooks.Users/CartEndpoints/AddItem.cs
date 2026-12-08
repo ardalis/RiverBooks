@@ -6,6 +6,7 @@ using Mediator;
 using RiverBooks.Users.UseCases.Cart.AddItem;
 
 namespace RiverBooks.Users.CartEndpoints;
+
 internal class AddItem : Endpoint<AddCartItemRequest>
 {
   private readonly IMediator _mediator;
@@ -28,19 +29,22 @@ internal class AddItem : Endpoint<AddCartItemRequest>
 
     var command = new AddItemToCartCommand(request.BookId, request.Quantity, emailAddress!);
 
-    var result = await _mediator.Send(command);
+    var result = await _mediator.Send(command, cancellationToken);
 
-    if (result.Status == ResultStatus.Unauthorized)
+    switch (result.Status)
     {
-      await HttpContext.Response.SendUnauthorizedAsync();
-    }
-    if (result.Status == ResultStatus.Invalid)
-    {
-      await HttpContext.Response.SendResultAsync(result.ToMinimalApiResult());
-    }
-    else
-    {
-      await HttpContext.Response.SendOkAsync();
+      case ResultStatus.Ok:
+        await HttpContext.Response.SendOkAsync(cancellationToken);
+        return;
+      case ResultStatus.Unauthorized:
+        await HttpContext.Response.SendUnauthorizedAsync(cancellationToken);
+        return;
+      case ResultStatus.NotFound:
+        await HttpContext.Response.SendNotFoundAsync(cancellationToken);
+        return;
+      default:
+        await HttpContext.Response.SendResultAsync(result.ToMinimalApiResult());
+        return;
     }
   }
 }

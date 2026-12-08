@@ -16,10 +16,14 @@ internal class UpdatePrice(IBookService bookService) :
   public override async Task HandleAsync(UpdateBookPriceRequest request,
              CancellationToken cancellationToken = default)
   {
-    await _bookService.UpdateBookPriceAsync(request.Id, request.NewPrice);
+    var updatedBook = await _bookService.UpdateBookPriceAsync(request.Id, request.NewPrice);
 
-    var updatedBook = await _bookService.GetBookByIdAsync(request.Id);
+    if (updatedBook is null)
+    {
+      await HttpContext.Response.SendNotFoundAsync(cancellationToken);
+      return;
+    }
 
-    await HttpContext.Response.SendAsync(updatedBook);
+    await HttpContext.Response.SendAsync(updatedBook, cancellation: cancellationToken);
   }
 }

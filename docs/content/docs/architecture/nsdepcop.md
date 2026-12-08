@@ -77,7 +77,7 @@ So:
 | `RiverBooks.Books` | `BookEndpoints` and `Integrations` may not depend on `Data`; `Data` may not depend on them |
 | `RiverBooks.EmailSending` | `Integrations` (queueing) and `ListEmailsEndpoint` may not depend on the `SendQueuedEmail` pipeline, and the pipeline may not depend on them |
 | `RiverBooks.Reporting` | `ReportEndpoints` (querying) and `Integrations` (ingesting orders) may not depend on each other |
-| `RiverBooks.Web` | Host guard for OrderProcessing (see below) |
+| `RiverBooks.Web` | Host guards for OrderProcessing and Books (see below) |
 
 The modules aren't all organized the same way. Users and OrderProcessing use full Domain/UseCases/Infrastructure layers, while Books, EmailSending and Reporting are flatter. Each config is written for its own module's folder structure.
 
@@ -94,6 +94,8 @@ That makes all of OrderProcessing's internal types visible to the host's hand-wr
 - `VisibleMembers` limits the `RiverBooks.OrderProcessing` root namespace to `OrderProcessingModuleServicesExtensions`.
 - `Disallowed` rules block the module's internal namespaces (`Domain`, `Endpoints`, `Infrastructure`, `Integrations`, `Interfaces`, `UseCases`, `Data`).
 - `RiverBooks.OrderProcessing.Contracts` stays available.
+
+Books has the same setup. `BookDetailsQueryHandler` is `internal` because it depends on the internal `IReadOnlyBookRepository`, so Books also grants `InternalsVisibleTo("RiverBooks.Web")`. Its block in the Web config limits the `RiverBooks.Books` root namespace to `BookModuleServiceExtensions` and blocks `BookEndpoints`, `Data` and `Integrations`. `RiverBooks.Books.Contracts` stays available.
 
 NsDepCop skips generated code, so `Mediator.g.cs` isn't affected.
 

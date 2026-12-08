@@ -17,6 +17,8 @@ public static class BookModuleServiceExtensions
     services.AddDbContext<BookDbContext>(config =>
       config.UseSqlServer(connectionString));
     services.AddScoped<IBookRepository, EfBookRepository>();
+    // Forward so both interfaces resolve to the same scoped repository instance
+    services.AddScoped<IReadOnlyBookRepository>(sp => sp.GetRequiredService<IBookRepository>());
     services.AddScoped<IBookService, BookService>();
 
     // if using Mediator in this module, add any assemblies that contain handlers to the list

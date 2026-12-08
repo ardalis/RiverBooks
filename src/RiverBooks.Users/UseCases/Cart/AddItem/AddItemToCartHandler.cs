@@ -28,18 +28,27 @@ public class AddItemToCartHandler : IRequestHandler<AddItemToCartCommand, Result
     }
 
     var bookDetailsQuery = new BookDetailsQuery(request.BookId);
-    var result = await _mediator.Send(bookDetailsQuery);
+    var result = await _mediator.Send(bookDetailsQuery, cancellationToken);
+
+    if (result.Status == ResultStatus.NotFound)
+    {
+      return Result.NotFound();
+    }
+
+    if (!result.IsSuccess)
+    {
+      return Result.Error(new ErrorList(result.Errors));
+    }
 
     var bookDetails = result.Value;
 
     var newCartItem = new CartItem(request.BookId, request.Quantity, bookDetails.Price, $"{bookDetails.Title} by {bookDetails.Author}");
 
-    user!.AddItemToCart(newCartItem);
+    user.AddItemToCart(newCartItem);
 
     await _userRepository.SaveChangesAsync();
 
     return Result.Success();
-
   }
 
 }

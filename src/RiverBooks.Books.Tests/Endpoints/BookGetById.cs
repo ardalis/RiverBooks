@@ -1,4 +1,5 @@
-﻿using FastEndpoints;
+﻿using System.Net;
+using FastEndpoints;
 using FastEndpoints.Testing;
 using RiverBooks.Books.BookEndpoints;
 
@@ -18,5 +19,14 @@ public class BookGetById(Fixture fixture) : TestBase<Fixture>
 
     testResult.Response.EnsureSuccessStatusCode();
     testResult.Result.Title.ShouldBe(expectedTitle);
+  }
+
+  [Fact]
+  public async Task ReturnsNotFoundForUnknownIdAsync()
+  {
+    var request = new GetByIdRequest { Id = Guid.NewGuid() };
+    var testResult = await fixture.Client.GETAsync<GetById, GetByIdRequest, BookDto>(request);
+
+    testResult.Response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
   }
 }

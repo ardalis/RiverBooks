@@ -4,22 +4,23 @@ using RiverBooks.Books.Contracts;
 
 namespace RiverBooks.Books.Integrations;
 
-public class BookDetailsQueryHandler : IRequestHandler<BookDetailsQuery, Result<BookDetailsResponse>>
+// Reads straight from the read-only repository: a query needs no write methods, and
+// IBookService would only add a Book -> BookDto mapping before this one.
+internal class BookDetailsQueryHandler : IRequestHandler<BookDetailsQuery, Result<BookDetailsResponse>>
 {
-  private readonly IBookService _bookService;
+  private readonly IReadOnlyBookRepository _bookRepository;
 
-  public BookDetailsQueryHandler(IBookService bookService)
+  public BookDetailsQueryHandler(IReadOnlyBookRepository bookRepository)
   {
-    _bookService = bookService;
+    _bookRepository = bookRepository;
   }
+
   public async ValueTask<Result<BookDetailsResponse>> Handle(BookDetailsQuery request, CancellationToken cancellationToken)
   {
-    var book = await _bookService.GetBookByIdAsync(request.BookId);
+    var book = await _bookRepository.GetByIdAsync(request.BookId);
 
     if (book is null) { return Result.NotFound(); }
 
-    var response = new BookDetailsResponse(book.Id, book.Title, book.Author, book.Price);
-
-    return response;
+    return new BookDetailsResponse(book.Id, book.Title, book.Author, book.Price);
   }
 }

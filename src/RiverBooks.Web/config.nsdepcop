@@ -18,6 +18,17 @@
     <Disallowed From="*" To="RiverBooks.OrderProcessing.UseCases.*" />
     <Disallowed From="*" To="RiverBooks.OrderProcessing.Data.*" />
 
+    <!--
+      Books grants InternalsVisibleTo this host for the same reason. Host code may only use
+      the module's entry point (RiverBooks.Books.BookModuleServiceExtensions) and its Contracts.
+    -->
+    <VisibleMembers OfNamespace="RiverBooks.Books">
+        <Type Name="BookModuleServiceExtensions" />
+    </VisibleMembers>
+    <Disallowed From="*" To="RiverBooks.Books.BookEndpoints.*" />
+    <Disallowed From="*" To="RiverBooks.Books.Data.*" />
+    <Disallowed From="*" To="RiverBooks.Books.Integrations.*" />
+
     <AnalyzerConfig>
         <IssueKind Name="IllegalDependency" Severity="Error" />
     </AnalyzerConfig>

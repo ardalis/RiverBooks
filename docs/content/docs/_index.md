@@ -49,4 +49,4 @@ The application is organized into the following modules:
 - **Entity Framework Core** - SQL Server
 - **MongoDB** - Document storage
 - **Mediator.SourceGen** - CQRS implementation
-- **Shouldly** - Test assertions
+- **xUnit, NSubstitute, Shouldly, Testcontainers** - Automated tests (see the [Testing Strategy]({{< relref "architecture/testing" >}}))

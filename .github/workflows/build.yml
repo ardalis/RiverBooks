@@ -56,8 +56,11 @@ jobs:
   test-coverage:
     name: Build Test and Coverage
     uses: NimblePros/NimblePros.GitHub.Workflows/.github/workflows/dotnet-test-coverage.yml@780b8f89b80c6363016105caa3b890f19e363891
+    # The called workflow's job requests pull-requests: write. A caller must grant at least
+    # what the called workflow requests, or every run fails at startup before any job runs.
     permissions:
       contents: read
+      pull-requests: write
     with:
       dotnet-version: "${{ vars.DOTNET_VERSION || '11.x' }}"
       solution-path: "${{ vars.SOLUTION_PATH || 'src/RiverBooks.slnx' }}"

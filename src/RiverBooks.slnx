@@ -14,6 +14,7 @@
     <Project Path="RiverBooks.OrderProcessingTests/RiverBooks.OrderProcessingTests.csproj" />
   </Folder>
   <Folder Name="/Reporting Module/">
+    <Project Path="RiverBooks.Reporting.Tests/RiverBooks.Reporting.Tests.csproj" />
     <Project Path="RiverBooks.Reporting/RiverBooks.Reporting.csproj" />
   </Folder>
   <Folder Name="/Users Module/">

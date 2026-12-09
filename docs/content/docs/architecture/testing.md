@@ -63,5 +63,5 @@ Coverage is uneven, and these gaps are not a recommendation:
 | OrderProcessing | `Order.Factory`, query handlers, `CreateOrderCommandHandler`, endpoint classes (unit level), persistence, Redis cache, architecture tests. **Missing:** the domain and integration event handlers |
 | SharedKernel | Mediator pipeline behaviors |
 | Users | Cart and address domain rules, add-to-cart and checkout handlers, the add-to-cart endpoint, persistence. **Missing:** user creation, the address and cart-listing use cases, and the integration query and event handlers |
-| Reporting | **None yet** |
+| Reporting | `NewOrderCreatedIngestionHandler` (unit level, with `IOrderIngestionService` substituted). **Missing:** the Dapper SQL in `OrderIngestionService`, the report services, and the report endpoints |
 | EmailSending | **None yet.** Its handlers mostly wrap MongoDB, so Testcontainers tests are the useful kind here |

@@ -9,7 +9,7 @@
   tests (unknown user, unknown book) already shipped with #46. This PR does not redo them.
 - Step 3 of the issue (Order.Factory, Reporting, EmailSending tests) is out of scope here.
   The issue's "Done when" allows filing them separately; that is proposed to the user rather
-  than done without approval. The PR therefore uses `Relates to #49`, not `Fixes #49`.
+  than done without approval. Initially the PR used `Relates to #49`. After the user asked for the follow-ups to be filed (#65–#67), it switched to `Fixes #49`.
 - "Linked from the architecture section" is satisfied by placing the page under
   `docs/content/docs/architecture/` (the section lists its child pages), plus a link from the
   tech stack list on the docs landing page.
@@ -63,4 +63,9 @@ No significant findings. All minor findings and nits were fixed:
 - [x] `dotnet build && dotnet test && dotnet format --verify-no-changes` from `src/` runs clean
 - [x] Mutation spot-checks: break `AddItemToCart` merge, `AddAddress` dedupe, and the checkout failure early-return; the new tests fail
   (also: drop the price refresh, drop the `AddressAddedEvent`, drop `ClearCart`, and save before clearing; each fails at least one new test)
-- Note: CI's `slopwatch` step fails locally on unmodified `main` too (`.slopwatch/baseline.json` is schema v1; the tool requires v2). Pre-existing and out of scope; baseline left untouched.
+
+## Phase 6: Follow-ups (requested by the user after the PR opened)
+
+- [x] CI: every `Build and Test` run since at least July ended in `startup_failure`, because the reusable test-coverage job requests `pull-requests: write` and `build.yml` granted only `contents: read`. Granted it, so the new tests actually run in CI (an issue requirement).
+- [x] Slopwatch: regenerated `.slopwatch/baseline.json` for schema v2 (`slopwatch init --force`). One entry remains (the CA1814 pragma in the Books initial migration); slopwatch 0.5.0 no longer flags the two EmailSending catch-and-log blocks.
+- [x] Step 3 follow-ups filed as sub-issues of #49: #65 (Order.Factory and CreateOrderCommandHandler, including a likely swap of shipping and billing addresses), #66 (Reporting tests), #67 (EmailSending tests with MongoDB Testcontainers). With those filed, all of #49's "Done when" items are met, so the PR now says `Fixes #49`.

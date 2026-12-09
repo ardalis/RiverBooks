@@ -86,3 +86,4 @@ public record OrderCreatedIntegrationEvent(
 - [Dependencies Diagram]({{< relref "dependencies" >}}) - Visual overview of module dependencies
 - [Module Diagrams](/docs/architecture/module-diagrams/) - Detailed module structure diagrams
 - [Layers Inside a Module]({{< relref "layers" >}}) - Which folders are which layer, and how the rules are enforced
+- [Testing Strategy]({{< relref "testing" >}}) - Which kinds of automated tests RiverBooks uses, and why

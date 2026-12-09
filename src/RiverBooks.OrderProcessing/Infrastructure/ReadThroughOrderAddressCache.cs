@@ -55,4 +55,9 @@ internal class ReadThroughOrderAddressCache : IOrderAddressCache
   {
     return _redisCache.StoreAsync(orderAddress);
   }
+
+  public Task FlushAsync()
+  {
+    return _redisCache.FlushAsync();
+  }
 }

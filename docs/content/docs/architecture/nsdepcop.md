@@ -72,14 +72,25 @@ So:
 
 | Project | Rules |
 |---|---|
-| `RiverBooks.Users` | Domain, UseCases, Interfaces and Integrations may not depend on `Data` |
-| `RiverBooks.OrderProcessing` | Domain may not depend on any other layer (Infrastructure, Interfaces, UseCases, Integrations, Endpoints). UseCases, Interfaces, Integrations and Endpoints may not depend on `Infrastructure`. UseCases may not depend on `Endpoints`. |
+| `RiverBooks.Users` | Domain, UseCases, Interfaces, Integrations, `CartEndpoints` and `UserEndpoints` may not depend on `Data`. Domain, UseCases, Integrations and both endpoint folders may not use EF Core (`Microsoft.EntityFrameworkCore`). |
+| `RiverBooks.OrderProcessing` | Domain may not depend on any other layer (Infrastructure, Interfaces, UseCases, Integrations, Endpoints). UseCases, Interfaces, Integrations and Endpoints may not depend on `Infrastructure`. UseCases may not depend on `Endpoints`. Endpoints, UseCases and Integrations may not use Redis (`StackExchange.Redis`) or EF Core, and Domain may not use EF Core. |
 | `RiverBooks.Books` | `BookEndpoints` and `Integrations` may not depend on `Data`; `Data` may not depend on them |
 | `RiverBooks.EmailSending` | `Integrations` (queueing) and `ListEmailsEndpoint` may not depend on the `SendQueuedEmail` pipeline, and the pipeline may not depend on them |
 | `RiverBooks.Reporting` | `ReportEndpoints` (querying) and `Integrations` (ingesting orders) may not depend on each other |
 | `RiverBooks.Web` | Host guards for OrderProcessing and Books (see below) |
 
-The modules aren't all organized the same way. Users and OrderProcessing use full Domain/UseCases/Infrastructure layers, while Books, EmailSending and Reporting are flatter. Each config is written for its own module's folder structure.
+The modules aren't all organized the same way. Users and OrderProcessing use full Domain/UseCases/Infrastructure layers, while Books, EmailSending and Reporting are flatter. Each config is written for its own module's folder structure. See [Layers Inside a Module]({{< relref "layers" >}}) for how each module's folders map to layers and why the flat modules are flat.
+
+### Banning Infrastructure Libraries
+
+A rule against `RiverBooks.OrderProcessing.Infrastructure.*` doesn't stop an endpoint from injecting `IConnectionMultiplexer` and calling Redis itself, because the package is referenced by the same project. NsDepCop rules can name any namespace, including third-party ones, so the layered modules also ban the infrastructure libraries:
+
+```xml
+<Disallowed From="RiverBooks.OrderProcessing.Endpoints.*"
+            To="StackExchange.Redis.*" />
+```
+
+The module's service registration class is in the module's root namespace, which no rule covers, so it can still wire up `DbContext` and `IConnectionMultiplexer`.
 
 ### The Web Host Guard
 

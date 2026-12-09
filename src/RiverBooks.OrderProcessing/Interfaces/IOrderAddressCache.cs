@@ -9,7 +9,7 @@ internal interface IOrderAddressCache
   Task<Result> StoreAsync(OrderAddress orderAddress);
 
   /// <summary>
-  /// Flushes the entire cache store (for Redis, the whole database, not just address keys).
+  /// Removes every cached address, and nothing else in the underlying store.
   /// Intended for development and testing only.
   /// </summary>
   Task FlushAsync();

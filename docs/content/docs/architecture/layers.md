@@ -55,7 +55,7 @@ Users has the same EF Core rules for its `Domain`, `UseCases`, `Integrations`, `
 
 ## Worked Example: `FlushCache`
 
-OrderProcessing has a development-only endpoint that flushes the Redis database behind its address cache. It used to look like this:
+OrderProcessing has a development-only endpoint that clears its Redis address cache. It used to look like this:
 
 ```csharp
 using StackExchange.Redis;
@@ -99,7 +99,7 @@ internal interface IOrderAddressCache
 // Infrastructure/RedisOrderAddressCache.cs
 public async Task FlushAsync()
 {
-  await _db.ExecuteAsync("FLUSHDB");
+  // SCAN for keys starting with "OrderProcessing:OrderAddress:" and DEL them in batches
 }
 
 // Endpoints/FlushCache.cs
@@ -107,6 +107,8 @@ public FlushCache(IOrderAddressCache addressCache, IHostEnvironment environment)
 ```
 
 The endpoint no longer knows the cache is Redis. As a bonus, it can now be unit tested with a substitute `IOrderAddressCache` (see `RiverBooks.OrderProcessingTests/Endpoints/FlushCache_Environment.cs`). The endpoint also returns `404 Not Found` outside the `Development` and `Testing` environments, and is left out of the Swagger description there, so it can't be used to wipe a production cache. (`Testing` is the environment FastEndpoints' test host runs in.)
+
+Moving the operation into Infrastructure also made a second problem easy to fix. The original endpoint ran `FLUSHDB`, which StackExchange.Redis refuses unless the connection enables admin mode, so it never worked against the app's Redis. It would also have wiped everything in that database, not just addresses. `RedisOrderAddressCache` now prefixes its keys with `OrderProcessing:OrderAddress:` and `FlushAsync` deletes only keys with that prefix, which needs no admin rights. Because the change lives behind `IOrderAddressCache`, the endpoint didn't change at all.
 
 ## Deliberate Exceptions
 

@@ -1,10 +1,11 @@
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using Ardalis.Result;
 using FastEndpoints;
 using Mediator;
 using RiverBooks.OrderProcessing.UseCases.Orders.ListForUser;
 
 namespace RiverBooks.OrderProcessing.Endpoints;
+
 internal class ListOrdersForUser :
   EndpointWithoutRequest<ListOrdersForUserResponse>
 {

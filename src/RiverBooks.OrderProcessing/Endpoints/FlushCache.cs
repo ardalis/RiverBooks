@@ -1,8 +1,8 @@
 ﻿using System.Security.Claims;
 using FastEndpoints;
-using StackExchange.Redis;
-using RiverBooks.OrderProcessing.UseCases.Orders.ListForUser;
 using Microsoft.Extensions.Logging;
+using RiverBooks.OrderProcessing.UseCases.Orders.ListForUser;
+using StackExchange.Redis;
 
 namespace RiverBooks.OrderProcessing.Endpoints;
 
@@ -15,7 +15,7 @@ internal class FlushCache : EndpointWithoutRequest
   private readonly ILogger<FlushCache> _logger;
 
   public FlushCache(ILogger<FlushCache> logger, IConnectionMultiplexer connectionMultiplexer)
-  {    
+  {
     _db = connectionMultiplexer.GetDatabase();
     _logger = logger;
   }

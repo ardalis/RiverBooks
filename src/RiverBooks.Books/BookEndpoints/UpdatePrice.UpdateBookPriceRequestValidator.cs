@@ -2,6 +2,7 @@
 using FluentValidation;
 
 namespace RiverBooks.Books.BookEndpoints;
+
 internal class UpdateBookPriceRequestValidator : Validator<UpdateBookPriceRequest>
 {
   public UpdateBookPriceRequestValidator()

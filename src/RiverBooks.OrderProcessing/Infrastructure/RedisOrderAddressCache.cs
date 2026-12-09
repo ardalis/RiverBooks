@@ -13,7 +13,7 @@ internal class RedisOrderAddressCache : IOrderAddressCache
   private readonly ILogger<RedisOrderAddressCache> _logger;
 
   public RedisOrderAddressCache(ILogger<RedisOrderAddressCache> logger, IConnectionMultiplexer connectionMultiplexer)
-  {    
+  {
     _db = connectionMultiplexer.GetDatabase();
     _logger = logger;
   }

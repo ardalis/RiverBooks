@@ -15,7 +15,7 @@ public class UserDetailsByIdQueryHandler : IRequestHandler<UserDetailsByIdQuery,
     _mediator = mediator;
   }
 
-  public async ValueTask<Result<UserDetailsResponse>> Handle(UserDetailsByIdQuery request, 
+  public async ValueTask<Result<UserDetailsResponse>> Handle(UserDetailsByIdQuery request,
     CancellationToken ct)
   {
     var query = new GetUserByIdQuery(request.UserId);

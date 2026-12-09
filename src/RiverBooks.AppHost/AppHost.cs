@@ -1,4 +1,4 @@
-var builder = DistributedApplication.CreateBuilder(args);
+﻿var builder = DistributedApplication.CreateBuilder(args);
 
 // Add SQL Server as a container
 var sqlServer = builder.AddSqlServer("sqlserver")

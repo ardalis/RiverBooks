@@ -1,4 +1,4 @@
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using System.Text.Json;
 using Ardalis.Result;
 using FastEndpoints;
@@ -18,7 +18,7 @@ public class GetOrderDetails_ReturnsQueryResult
   private const string EmailAddress = "reader@example.com";
 
   [Fact]
-  public async Task SendsEmailClaimAndRouteOrderIdInQuery_WhenRequestIsHandled()
+  public async Task SendsEmailClaimAndRouteOrderIdInQuery_WhenRequestIsHandledAsync()
   {
     // Arrange
     var orderId = Guid.NewGuid();
@@ -35,7 +35,7 @@ public class GetOrderDetails_ReturnsQueryResult
   }
 
   [Fact]
-  public async Task ReturnsOrderDetailsFromQueryResult_WhenQuerySucceeds()
+  public async Task ReturnsOrderDetailsFromQueryResult_WhenQuerySucceedsAsync()
   {
     // Arrange
     var details = OrderDetailsFixtures.Make();
@@ -57,7 +57,7 @@ public class GetOrderDetails_ReturnsQueryResult
   }
 
   [Fact]
-  public async Task Returns404_WhenQueryReturnsNotFound()
+  public async Task Returns404_WhenQueryReturnsNotFoundAsync()
   {
     // Arrange
     var endpoint = CreateEndpoint(MediatorReturning(Result<OrderDetails>.NotFound()), out var httpContext);
@@ -70,7 +70,7 @@ public class GetOrderDetails_ReturnsQueryResult
   }
 
   [Fact]
-  public async Task Returns401_WhenQueryReturnsUnauthorized()
+  public async Task Returns401_WhenQueryReturnsUnauthorizedAsync()
   {
     // Arrange
     var endpoint = CreateEndpoint(MediatorReturning(Result<OrderDetails>.Unauthorized()), out var httpContext);

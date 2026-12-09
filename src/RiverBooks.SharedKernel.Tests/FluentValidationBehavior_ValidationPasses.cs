@@ -1,4 +1,4 @@
-using Ardalis.Result;
+﻿using Ardalis.Result;
 using FluentValidation;
 using FluentValidation.Results;
 using Mediator;
@@ -11,7 +11,7 @@ namespace RiverBooks.SharedKernel.Tests;
 public class FluentValidationBehavior_ValidationPasses
 {
   [Fact]
-  public async Task CallsNextAndReturnsItsResult()
+  public async Task CallsNextAndReturnsItsResultAsync()
   {
     // Arrange
     var request = CreateWidgetFixtures.MakeCommand(name: "Widget");

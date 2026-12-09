@@ -1,4 +1,4 @@
-using FastEndpoints.Testing;
+﻿using FastEndpoints.Testing;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;

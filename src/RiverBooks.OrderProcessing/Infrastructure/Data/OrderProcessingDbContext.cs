@@ -4,6 +4,7 @@ using RiverBooks.OrderProcessing.Domain;
 using RiverBooks.SharedKernel;
 
 namespace RiverBooks.OrderProcessing.Infrastructure.Data;
+
 internal class OrderProcessingDbContext : DbContext
 {
   private readonly IDomainEventDispatcher? _dispatcher;

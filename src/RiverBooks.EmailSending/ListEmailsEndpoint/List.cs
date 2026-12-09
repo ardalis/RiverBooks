@@ -6,6 +6,7 @@ using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace RiverBooks.EmailSending.ListEmailsEndpoint;
+
 internal class List :
   EndpointWithoutRequest<ListEmailsResponse>
 {

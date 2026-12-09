@@ -6,7 +6,7 @@ using RiverBooks.OrderProcessing.Interfaces;
 namespace RiverBooks.OrderProcessing.Endpoints;
 
 /// <summary>
-/// Flushes the Redis database behind the order address cache. Used for testing only: outside
+/// Removes every cached order address (and nothing else). Used for testing only: outside
 /// the Development and Testing environments it returns 404 Not Found, does nothing, and is left
 /// out of the API description.
 /// </summary>

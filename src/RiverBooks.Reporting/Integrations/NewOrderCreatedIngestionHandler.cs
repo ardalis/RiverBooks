@@ -8,11 +8,11 @@ namespace RiverBooks.Reporting.Integrations;
 public class NewOrderCreatedIngestionHandler : INotificationHandler<OrderCreatedIntegrationEvent>
 {
   private readonly ILogger<NewOrderCreatedIngestionHandler> _logger;
-  private readonly OrderIngestionService _orderIngestionService;
+  private readonly IOrderIngestionService _orderIngestionService;
   private readonly IMediator _mediator;
 
   public NewOrderCreatedIngestionHandler(ILogger<NewOrderCreatedIngestionHandler> logger,
-    OrderIngestionService orderIngestionService,
+    IOrderIngestionService orderIngestionService,
     IMediator mediator)
   {
     _logger = logger;
@@ -34,7 +34,7 @@ public class NewOrderCreatedIngestionHandler : INotificationHandler<OrderCreated
       // look up book details to get author and title
       // TODO: Implement Materialized View or other cache
       var bookDetailsQuery = new BookDetailsQuery(item.BookId);
-      var result = await _mediator.Send(bookDetailsQuery);
+      var result = await _mediator.Send(bookDetailsQuery, ct);
 
       if (!result.IsSuccess)
       {

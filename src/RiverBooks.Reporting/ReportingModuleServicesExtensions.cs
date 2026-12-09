@@ -15,7 +15,7 @@ public static class ReportingModuleServicesExtensions
     // configure module services
     services.AddScoped<ITopSellingBooksReportService, TopSellingBooksReportService>();
     services.AddScoped<ISalesReportService, DefaultSalesReportService>();
-    services.AddScoped<OrderIngestionService>();
+    services.AddScoped<IOrderIngestionService, OrderIngestionService>();
 
     // if using Mediator in this module, add any assemblies that contain handlers to the list
     moduleAssemblies.Add(typeof(ReportingModuleServicesExtensions).Assembly);

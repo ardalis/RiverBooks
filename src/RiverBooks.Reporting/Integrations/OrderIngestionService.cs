@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 
 namespace RiverBooks.Reporting.Integrations;
 
-public class OrderIngestionService
+public class OrderIngestionService : IOrderIngestionService
 {
   private readonly ILogger<OrderIngestionService> _logger;
   private readonly string _connString;

@@ -60,7 +60,7 @@ Coverage is uneven, and these gaps are not a recommendation:
 | Module | Status |
 |---|---|
 | Books | Endpoints, an entity test, integration query handlers |
-| OrderProcessing | Query handlers, endpoint classes (unit level), persistence, Redis cache, architecture tests. **Missing:** `Order.Factory`, `CreateOrderCommandHandler`, and the event handlers |
+| OrderProcessing | `Order.Factory`, query handlers, `CreateOrderCommandHandler`, endpoint classes (unit level), persistence, Redis cache, architecture tests. **Missing:** the domain and integration event handlers |
 | SharedKernel | Mediator pipeline behaviors |
 | Users | Cart and address domain rules, add-to-cart and checkout handlers, the add-to-cart endpoint, persistence. **Missing:** user creation, the address and cart-listing use cases, and the integration query and event handlers |
 | Reporting | **None yet** |

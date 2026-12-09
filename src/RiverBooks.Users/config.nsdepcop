@@ -18,6 +18,26 @@
     <Disallowed From="RiverBooks.Users.Integrations.*"
                 To="RiverBooks.Users.Data.*" />
 
+    <!-- Endpoints should go through UseCases, not Data (Infrastructure) -->
+    <Disallowed From="RiverBooks.Users.CartEndpoints.*"
+                To="RiverBooks.Users.Data.*" />
+    <Disallowed From="RiverBooks.Users.UserEndpoints.*"
+                To="RiverBooks.Users.Data.*" />
+
+    <!-- EF Core belongs in Data. ApplicationUser deriving from IdentityUser, and the user
+         endpoints using UserManager, are deliberate exceptions (Identity, not EF Core);
+         see docs/content/docs/architecture/layers.md -->
+    <Disallowed From="RiverBooks.Users.Domain.*"
+                To="Microsoft.EntityFrameworkCore.*" />
+    <Disallowed From="RiverBooks.Users.UseCases.*"
+                To="Microsoft.EntityFrameworkCore.*" />
+    <Disallowed From="RiverBooks.Users.Integrations.*"
+                To="Microsoft.EntityFrameworkCore.*" />
+    <Disallowed From="RiverBooks.Users.CartEndpoints.*"
+                To="Microsoft.EntityFrameworkCore.*" />
+    <Disallowed From="RiverBooks.Users.UserEndpoints.*"
+                To="Microsoft.EntityFrameworkCore.*" />
+
     <AnalyzerConfig>
         <IssueKind Name="IllegalDependency" Severity="Error" />
     </AnalyzerConfig>

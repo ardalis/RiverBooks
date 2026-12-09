@@ -45,4 +45,10 @@ internal class RedisOrderAddressCache : IOrderAddressCache
 
     return Result.Success();
   }
+
+  public async Task FlushAsync()
+  {
+    await _db.ExecuteAsync("FLUSHDB");
+    _logger.LogWarning("Flushed all cached addresses from {db}", "REDIS");
+  }
 }

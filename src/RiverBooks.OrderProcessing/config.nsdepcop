@@ -32,6 +32,23 @@
     <Disallowed From="RiverBooks.OrderProcessing.Endpoints.*"
                 To="RiverBooks.OrderProcessing.Infrastructure.*" />
 
+    <!-- Infrastructure libraries belong in Infrastructure. Endpoints, UseCases and Integrations reach
+         Redis and EF Core through interfaces (IOrderAddressCache, IOrderRepository). -->
+    <Disallowed From="RiverBooks.OrderProcessing.Endpoints.*"
+                To="StackExchange.Redis.*" />
+    <Disallowed From="RiverBooks.OrderProcessing.Endpoints.*"
+                To="Microsoft.EntityFrameworkCore.*" />
+    <Disallowed From="RiverBooks.OrderProcessing.UseCases.*"
+                To="StackExchange.Redis.*" />
+    <Disallowed From="RiverBooks.OrderProcessing.UseCases.*"
+                To="Microsoft.EntityFrameworkCore.*" />
+    <Disallowed From="RiverBooks.OrderProcessing.Integrations.*"
+                To="StackExchange.Redis.*" />
+    <Disallowed From="RiverBooks.OrderProcessing.Integrations.*"
+                To="Microsoft.EntityFrameworkCore.*" />
+    <Disallowed From="RiverBooks.OrderProcessing.Domain.*"
+                To="Microsoft.EntityFrameworkCore.*" />
+
     <AnalyzerConfig>
         <IssueKind Name="IllegalDependency" Severity="Error" />
     </AnalyzerConfig>

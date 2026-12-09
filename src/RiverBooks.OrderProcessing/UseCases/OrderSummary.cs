@@ -1,4 +1,4 @@
-namespace RiverBooks.OrderProcessing.UseCases;
+﻿namespace RiverBooks.OrderProcessing.UseCases;
 
 internal record OrderSummary
 {

@@ -1,4 +1,4 @@
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using Ardalis.Result;
 using FastEndpoints;
 using Mediator;

@@ -1,4 +1,4 @@
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using System.Text.Json;
 using Ardalis.Result;
 using FastEndpoints;
@@ -16,7 +16,7 @@ namespace RiverBooks.OrderProcessingTests.Endpoints;
 public class ListOrdersForUser_ReturnsQueryResults
 {
   [Fact]
-  public async Task ReturnsSummaryPerOrder_WhenQuerySucceeds()
+  public async Task ReturnsSummaryPerOrder_WhenQuerySucceedsAsync()
   {
     // Arrange
     var summaries = new List<OrderSummary> { OrderSummaryFixtures.Make(), OrderSummaryFixtures.Make() };
@@ -30,7 +30,7 @@ public class ListOrdersForUser_ReturnsQueryResults
   }
 
   [Fact]
-  public async Task ReturnsOrderFieldsFromQueryResult_WhenQuerySucceeds()
+  public async Task ReturnsOrderFieldsFromQueryResult_WhenQuerySucceedsAsync()
   {
     // Arrange
     var summary = OrderSummaryFixtures.Make();

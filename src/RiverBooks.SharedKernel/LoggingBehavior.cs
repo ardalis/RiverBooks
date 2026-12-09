@@ -9,7 +9,7 @@ namespace RiverBooks.SharedKernel;
 public class LoggingBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
   where TRequest : IMessage
 {
-  private readonly ILogger<LoggingBehavior<TRequest,TResponse>> _logger;
+  private readonly ILogger<LoggingBehavior<TRequest, TResponse>> _logger;
 
   public LoggingBehavior(ILogger<LoggingBehavior<TRequest, TResponse>> logger)
   {

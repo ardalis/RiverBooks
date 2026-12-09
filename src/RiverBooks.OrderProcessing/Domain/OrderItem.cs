@@ -12,11 +12,6 @@ internal class OrderItem
     Description = Guard.Against.NullOrEmpty(description);
   }
 
-  private OrderItem()
-  {
-    // EF 
-  }
-
   public Guid Id { get; private set; } = Guid.NewGuid();
   public Guid BookId { get; private set; }
   public int Quantity { get; private set; }

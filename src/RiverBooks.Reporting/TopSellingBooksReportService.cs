@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
 namespace RiverBooks.Reporting;
+
 internal class TopSellingBooksReportService : ITopSellingBooksReportService
 {
   private readonly ILogger<TopSellingBooksReportService> _logger;

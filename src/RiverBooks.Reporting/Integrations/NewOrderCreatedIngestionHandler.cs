@@ -4,6 +4,7 @@ using RiverBooks.Books.Contracts;
 using RiverBooks.OrderProcessing.Contracts;
 
 namespace RiverBooks.Reporting.Integrations;
+
 public class NewOrderCreatedIngestionHandler : INotificationHandler<OrderCreatedIntegrationEvent>
 {
   private readonly ILogger<NewOrderCreatedIngestionHandler> _logger;
@@ -19,7 +20,7 @@ public class NewOrderCreatedIngestionHandler : INotificationHandler<OrderCreated
     _mediator = mediator;
   }
 
-  public async ValueTask Handle(OrderCreatedIntegrationEvent notification, 
+  public async ValueTask Handle(OrderCreatedIntegrationEvent notification,
     CancellationToken ct)
   {
     _logger.LogInformation("Handling order created event to populate reporting database...");
@@ -28,14 +29,14 @@ public class NewOrderCreatedIngestionHandler : INotificationHandler<OrderCreated
     int year = notification.OrderDetails.DateCreated.Year;
     int month = notification.OrderDetails.DateCreated.Month;
 
-    foreach(var item in orderItems)
+    foreach (var item in orderItems)
     {
       // look up book details to get author and title
       // TODO: Implement Materialized View or other cache
       var bookDetailsQuery = new BookDetailsQuery(item.BookId);
       var result = await _mediator.Send(bookDetailsQuery);
 
-      if(!result.IsSuccess)
+      if (!result.IsSuccess)
       {
         _logger.LogWarning("Issue loading book details for {id}", item.BookId);
         continue;

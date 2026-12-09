@@ -5,7 +5,7 @@ using RiverBooks.Users.UseCases.User.GetByEmail;
 
 namespace RiverBooks.Users.Integrations;
 
-public class UserDetailsByEmailQueryHandler : IRequestHandler<UserDetailsByEmailQuery, 
+public class UserDetailsByEmailQueryHandler : IRequestHandler<UserDetailsByEmailQuery,
                                                         Result<UserDetailsResponse>>
 {
   private readonly IMediator _mediator;
@@ -21,7 +21,7 @@ public class UserDetailsByEmailQueryHandler : IRequestHandler<UserDetailsByEmail
 
     var result = await _mediator.Send(query);
 
-    if(result.Status != ResultStatus.Ok) { return Result.NotFound(); }
+    if (result.Status != ResultStatus.Ok) { return Result.NotFound(); }
 
     var response = new UserDetailsResponse(result.Value.UserId, result.Value.EmailAddress);
 

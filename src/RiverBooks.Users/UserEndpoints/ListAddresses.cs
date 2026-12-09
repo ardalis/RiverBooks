@@ -5,6 +5,7 @@ using Mediator;
 using RiverBooks.Users.UseCases.User.ListAddresses;
 
 namespace RiverBooks.Users.UserEndpoints;
+
 internal class ListAddresses :
   EndpointWithoutRequest<AddressListResponse>
 {

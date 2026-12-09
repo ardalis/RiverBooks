@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using Ardalis.Result;
 using FluentValidation;
 using FluentValidation.Results;
@@ -17,7 +17,7 @@ namespace RiverBooks.SharedKernel.Tests;
 public class FluentValidationBehavior_ValidationFails
 {
   [Fact]
-  public async Task ReturnsInvalidResultWithErrors()
+  public async Task ReturnsInvalidResultWithErrorsAsync()
   {
     // Arrange
     var request = CreateWidgetFixtures.MakeCommand(name: "");

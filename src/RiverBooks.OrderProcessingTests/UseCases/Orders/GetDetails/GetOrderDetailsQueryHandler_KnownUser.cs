@@ -1,4 +1,4 @@
-using Ardalis.Result;
+﻿using Ardalis.Result;
 using Ardalis.Specification;
 using Mediator;
 using NSubstitute;
@@ -17,7 +17,7 @@ public class GetOrderDetailsQueryHandler_KnownUser
   private const string EmailAddress = "reader@example.com";
 
   [Fact]
-  public async Task LooksUpUserIdFromEmailAddress_WhenQueryIsHandled()
+  public async Task LooksUpUserIdFromEmailAddress_WhenQueryIsHandledAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();
@@ -34,7 +34,7 @@ public class GetOrderDetailsQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task PassesSpecificationMatchingOnlyRequestedOrderOfThatUser_WhenQueryIsHandled()
+  public async Task PassesSpecificationMatchingOnlyRequestedOrderOfThatUser_WhenQueryIsHandledAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();
@@ -55,7 +55,7 @@ public class GetOrderDetailsQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task PassesSpecificationExcludingOrder_WhenOrderBelongsToAnotherUser()
+  public async Task PassesSpecificationExcludingOrder_WhenOrderBelongsToAnotherUserAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();
@@ -74,7 +74,7 @@ public class GetOrderDetailsQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task ReturnsNotFound_WhenRepositoryFindsNoOrder()
+  public async Task ReturnsNotFound_WhenRepositoryFindsNoOrderAsync()
   {
     // Arrange
     var handler = new GetOrderDetailsQueryHandler(
@@ -89,7 +89,7 @@ public class GetOrderDetailsQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task ReturnsOrderHeaderFields_WhenOrderIsFound()
+  public async Task ReturnsOrderHeaderFields_WhenOrderIsFoundAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();
@@ -106,7 +106,7 @@ public class GetOrderDetailsQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task ReturnsShippingAndBillingAddresses_WhenOrderIsFound()
+  public async Task ReturnsShippingAndBillingAddresses_WhenOrderIsFoundAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();
@@ -125,7 +125,7 @@ public class GetOrderDetailsQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task ReturnsItemDetailsPerOrderItem_WhenOrderIsFound()
+  public async Task ReturnsItemDetailsPerOrderItem_WhenOrderIsFoundAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();
@@ -151,7 +151,7 @@ public class GetOrderDetailsQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task MultipliesUnitPriceByQuantityInTotal_WhenOrderItemQuantityExceedsOne()
+  public async Task MultipliesUnitPriceByQuantityInTotal_WhenOrderItemQuantityExceedsOneAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();

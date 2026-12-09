@@ -21,7 +21,7 @@ public class UserAddressIntegrationEventDispatcherHandler : INotificationHandler
   public async ValueTask Handle(AddressAddedEvent notification, CancellationToken cancellationToken)
   {
     Guid userId = Guid.Parse(notification.NewAddress.UserId);
-    
+
     var addressDetails = new UserAddressDetails(userId,
       notification.NewAddress.Id,
       notification.NewAddress.StreetAddress.Street1,

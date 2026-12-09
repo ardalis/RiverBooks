@@ -1,4 +1,4 @@
-using Ardalis.Result;
+﻿using Ardalis.Result;
 using Ardalis.Specification;
 using Mediator;
 using NSubstitute;
@@ -16,7 +16,7 @@ public class ListOrdersForUserQueryHandler_KnownUser
   private const string EmailAddress = "reader@example.com";
 
   [Fact]
-  public async Task LooksUpUserIdFromEmailAddress_WhenQueryIsHandled()
+  public async Task LooksUpUserIdFromEmailAddress_WhenQueryIsHandledAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();
@@ -33,7 +33,7 @@ public class ListOrdersForUserQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task PassesSpecificationMatchingOnlyThatUsersOrders_WhenQueryIsHandled()
+  public async Task PassesSpecificationMatchingOnlyThatUsersOrders_WhenQueryIsHandledAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();
@@ -55,7 +55,7 @@ public class ListOrdersForUserQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task ReturnsSummaryPerOrder_WhenRepositoryReturnsOrders()
+  public async Task ReturnsSummaryPerOrder_WhenRepositoryReturnsOrdersAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();
@@ -71,7 +71,7 @@ public class ListOrdersForUserQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task ReturnsOrderId_WhenRepositoryReturnsOrders()
+  public async Task ReturnsOrderId_WhenRepositoryReturnsOrdersAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();
@@ -88,7 +88,7 @@ public class ListOrdersForUserQueryHandler_KnownUser
   }
 
   [Fact]
-  public async Task MultipliesUnitPriceByQuantityInTotal_WhenOrderItemQuantityExceedsOne()
+  public async Task MultipliesUnitPriceByQuantityInTotal_WhenOrderItemQuantityExceedsOneAsync()
   {
     // Arrange
     var userId = Guid.NewGuid();

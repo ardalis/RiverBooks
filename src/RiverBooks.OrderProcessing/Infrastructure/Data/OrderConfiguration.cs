@@ -12,6 +12,8 @@ internal class OrderConfiguration : IEntityTypeConfiguration<Order>
       .Property(x => x.Id)
       .ValueGeneratedNever();
 
+    builder.Ignore(x => x.DomainEvents);
+
     builder.ComplexProperty(o => o.ShippingAddress, address =>
     {
       address.Property(a => a.Street1)

@@ -24,9 +24,9 @@ internal class ReadThroughOrderAddressCache : IOrderAddressCache
   public async Task<Result<OrderAddress>> GetByIdAsync(Guid id)
   {
     var result = await _redisCache.GetByIdAsync(id);
-    if(result.IsSuccess) return result;
+    if (result.IsSuccess) return result;
 
-    if(result.Status == ResultStatus.NotFound)
+    if (result.Status == ResultStatus.NotFound)
     {
       // fetch data from source
       _logger.LogInformation("Address {id} not found; fetching from source.", id);

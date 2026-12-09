@@ -44,7 +44,7 @@ END
 ";
     using var conn = new SqlConnection(_connString);
     _logger.LogInformation("Executing query: {sql}", sql);
-    
+
     await conn.ExecuteAsync(sql);
     _ensureTableCreated = true;
   }

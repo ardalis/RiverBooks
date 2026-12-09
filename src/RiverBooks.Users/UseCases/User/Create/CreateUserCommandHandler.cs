@@ -14,13 +14,13 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Resul
     _userManager = userManager;
   }
 
-  public async ValueTask<Result> Handle(CreateUserCommand command, 
+  public async ValueTask<Result> Handle(CreateUserCommand command,
     CancellationToken ct)
   {
     var newUser = new ApplicationUser { Email = command.Email, UserName = command.Email };
 
     var result = await _userManager.CreateAsync(newUser, command.Password);
-    
+
     // _userManager.GenerateEmailConfirmationTokenAsync(newUser);
 
     if (result.Succeeded) { return Result.Success(); }

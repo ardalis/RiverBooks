@@ -5,6 +5,7 @@ using RiverBooks.SharedKernel;
 using RiverBooks.Users.Domain;
 
 namespace RiverBooks.Users.Data;
+
 internal class UsersDbContext : IdentityDbContext
 {
   private readonly IDomainEventDispatcher? _dispatcher;

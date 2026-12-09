@@ -1,5 +1,5 @@
-﻿using Ardalis.Result;
-using System.Security.Claims;
+﻿using System.Security.Claims;
+using Ardalis.Result;
 using FastEndpoints;
 using Mediator;
 using RiverBooks.Users.UseCases.User.AddAddress;

@@ -1,5 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using RiverBooks.SharedKernel;
+﻿using RiverBooks.SharedKernel;
 
 namespace RiverBooks.OrderProcessing.Domain;
 
@@ -19,7 +18,6 @@ internal class Order : IHaveDomainEvents
   private void AddOrderItem(OrderItem item) => _orderItems.Add(item);
 
   private List<DomainEventBase> _domainEvents = new();
-  [NotMapped]
   public IEnumerable<DomainEventBase> DomainEvents => _domainEvents.AsReadOnly();
 
   protected void RegisterDomainEvent(DomainEventBase domainEvent) => _domainEvents.Add(domainEvent);
@@ -32,7 +30,7 @@ internal class Order : IHaveDomainEvents
                                Address billingAddress,
                                IEnumerable<OrderItem> orderItems)
     {
-      if(!orderItems.Any())
+      if (!orderItems.Any())
       {
         throw new ArgumentException("Must have some order items", nameof(orderItems));
       }
@@ -50,7 +48,7 @@ internal class Order : IHaveDomainEvents
 
       var orderCreatedEvent = new OrderCreatedEvent(order);
       order.RegisterDomainEvent(orderCreatedEvent);
-      
+
       return order;
     }
   }

@@ -44,7 +44,7 @@ internal class MongoDbEmailOutboxProcessor(
         var updateFilter = Builders<EmailOutboxEntity>.Filter.Eq(x => x.Id, unsentEmailEntity.Id);
         var update = Builders<EmailOutboxEntity>.Update.Set("DateTimeUtcProcessed", DateTime.UtcNow);
         var updateResult = await _emailEntityCollection.UpdateOneAsync(updateFilter, update);
-                var timeTaken = stopwatch.Elapsed;
+        var timeTaken = stopwatch.Elapsed;
         stopwatch.Stop();
 
         _logger.LogInformation("UpdateResult: {result} records modified in {time}ms",

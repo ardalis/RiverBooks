@@ -1,4 +1,4 @@
-using Ardalis.Result;
+﻿using Ardalis.Result;
 using Ardalis.Specification;
 using Mediator;
 using NSubstitute;
@@ -14,7 +14,7 @@ namespace RiverBooks.OrderProcessingTests.UseCases.Orders.ListForUser;
 public class ListOrdersForUserQueryHandler_UnknownUser
 {
   [Fact]
-  public async Task ReturnsUnauthorized_WhenEmailAddressHasNoUser()
+  public async Task ReturnsUnauthorized_WhenEmailAddressHasNoUserAsync()
   {
     // Arrange
     var handler = new ListOrdersForUserQueryHandler(
@@ -30,7 +30,7 @@ public class ListOrdersForUserQueryHandler_UnknownUser
   }
 
   [Fact]
-  public async Task DoesNotQueryOrders_WhenEmailAddressHasNoUser()
+  public async Task DoesNotQueryOrders_WhenEmailAddressHasNoUserAsync()
   {
     // Arrange
     var repository = Substitute.For<IOrderRepository>();

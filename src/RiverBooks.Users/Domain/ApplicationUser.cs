@@ -1,8 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using Ardalis.GuardClauses;
+﻿using Ardalis.GuardClauses;
 using Microsoft.AspNetCore.Identity;
 using RiverBooks.SharedKernel;
-using RiverBooks.Users.Interfaces;
 
 namespace RiverBooks.Users.Domain;
 
@@ -17,7 +15,6 @@ public class ApplicationUser : IdentityUser, IHaveDomainEvents
   public IReadOnlyCollection<UserStreetAddress> Addresses => _addresses.AsReadOnly();
 
   private List<DomainEventBase> _domainEvents = new();
-  [NotMapped]
   public IEnumerable<DomainEventBase> DomainEvents => _domainEvents.AsReadOnly();
 
   protected void RegisterDomainEvent(DomainEventBase domainEvent) => _domainEvents.Add(domainEvent);

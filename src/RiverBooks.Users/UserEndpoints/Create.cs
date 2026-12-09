@@ -27,7 +27,7 @@ internal sealed class Create : Endpoint<CreateUserRequest>
     AllowAnonymous();
   }
 
-  public override async Task HandleAsync(CreateUserRequest req, 
+  public override async Task HandleAsync(CreateUserRequest req,
     CancellationToken ct)
   {
     var command = new CreateUserCommand(req.Email, req.Password);

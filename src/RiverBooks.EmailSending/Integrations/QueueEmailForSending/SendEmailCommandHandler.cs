@@ -4,6 +4,7 @@ using MongoDB.Driver;
 using RiverBooks.EmailSending.Contracts;
 
 namespace RiverBooks.EmailSending.Integrations.QueueEmailForSending;
+
 public class SendEmailCommandHandler : IRequestHandler<SendEmailCommand, Result<Guid>>
 {
   private readonly IMongoCollection<EmailOutboxEntity> _emailEntityCollection;

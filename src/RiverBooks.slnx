@@ -6,6 +6,7 @@
   </Folder>
   <Folder Name="/EmailSending Module/">
     <Project Path="RiverBooks.EmailSending.Contracts/RiverBooks.EmailSending.Contracts.csproj" />
+    <Project Path="RiverBooks.EmailSending.Tests/RiverBooks.EmailSending.Tests.csproj" />
     <Project Path="RiverBooks.EmailSending/RiverBooks.EmailSending.csproj" />
   </Folder>
   <Folder Name="/OrderProcessing Module/">
